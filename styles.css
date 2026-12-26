@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "Libertinus Serif Display";
+  src: url("fonts/LibertinusSerifDisplay-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body {
+  background: #312829;
+  color: #fff3e7;
+  font-family: "Libertinus Serif Display", serif;
+}
+main {
+  overflow: hidden;
+  container-type: inline-size;
+}
+section, .tape {
+  position: relative;
+  font-size: calc(100vw / 372);
+  font-size: calc(100cqw / 372);
+}
+img { display: block; width: 100%; }
+
+/* Ширина макета равна 372 em. */
+.race { height: 85em; }
+.pair { position: absolute; width: 106em; bottom: -3em; left: 0; }
+
+.tape {
+  height: 24em;
+  overflow: hidden;
+  background: #781d15;
+  z-index: 3;
+}
+.tape div { display: flex; width: max-content; white-space: nowrap; }
+.tape span {
+  flex: none;
+  font-size: 15em;
+  line-height: 1.6;
+  letter-spacing: -.025em;
+}
+
+/* Нить движется вместе с паучком. Её верхний конец скрыт за лентой. */
+.web { overflow: hidden; height: 260em; }
+.arches { position: absolute; }
+.web div {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--width);
+  margin-left: calc(var(--width) / -2);
+}
+.web div::before {
+  content: "";
+  position: absolute;
+  bottom: 60%;
+  left: 50%;
+  width: .87em;
+  height: 260em;
+  background: #eee8e2;
+}
+.web div img { position: relative; }
+.web div:nth-of-type(1) { --x: 28em; --width: 36em; --high: 31em; --low: 136em; --time: 2.8s; --delay: -.6s; }
+.web div:nth-of-type(2) { --x: 87em; --width: 54em; --high: 34em; --low: 160em; --time: 3.2s; --delay: -2s; }
+.web div:nth-of-type(3) { --x: 146em; --width: 44em; --high: 24em; --low: 121em; --time: 2.5s; --delay: -.35s; }
+.web div:nth-of-type(4) { --x: 215em; --width: 40em; --high: 33em; --low: 116em; --time: 3.5s; --delay: -3.1s; }
+.web div:nth-of-type(5) { --x: 282em; --width: 55em; --high: 28em; --low: 153em; --time: 3s; --delay: -5s; }
+.web div:nth-of-type(6) { --x: 344em; --width: 45em; --high: 34em; --low: 169em; --time: 2.7s; --delay: -1.9s; }
+
+.game { height: 117em; }
+.game > img { position: absolute; width: 84em; bottom: -23em; }
+.left { left: 0; transform-origin: left 78%; }
+.right { right: 0; transform-origin: right 78%; }
+.flight { position: absolute; top: 18em; left: 61em; width: 36em; }
+.arc img { transform-origin: 50% 48%; }
+
+.fireworks { height: 243em; overflow: hidden; }
+.fireworks div { position: absolute; width: var(--size); top: var(--top); }
+.fireworks div:nth-child(1) { left: 10em; --size: 92em; --top: 30em; --delay: -1.8s; }
+.fireworks div:nth-child(2) { left: 76em; --size: 140em; --top: 87em; --delay: -1.25s; }
+.fireworks div:nth-child(3) { left: 183em; --size: 98em; --top: 0em; --delay: -2.35s; }
+.fireworks div:nth-child(4) { left: 256em; --size: 113em; --top: 110em; --delay: -.8s; }
+
+/* Правая и левая половины идут синхронно под вертикальной лентой. */
+.parade { height: 145em; }
+.row {
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+.row div {
+  display: flex;
+  width: 224em;
+  position: absolute;
+  bottom: var(--bottom);
+  left: var(--start);
+}
+.row div + div { left: calc(var(--start) + 224em); }
+.row img { flex: none; width: var(--width); margin-right: calc(56em - var(--width)); }
+.walk { right: 0; --width: 90em; --start: -24em; --bottom: 3em; }
+.carry { left: 0; --width: 106em; --start: -56em; --bottom: -2em; }
+.vertical {
+  position: absolute;
+  width: 146em;
+  left: 174em;
+  top: 145em;
+  transform-origin: top left;
+  transform: rotate(-90deg);
+}

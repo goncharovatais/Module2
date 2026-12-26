@@ -1,0 +1,75 @@
+/* Старт справа. На каждом краю пара меняет направление без сжатия. */
+.pair { animation: run 5.2s linear infinite; }
+.pair img { animation: stride .24s ease-in-out infinite; }
+@keyframes run {
+  0%, 100% { transform: translateX(266em) scaleX(1); }
+  48% { transform: translateX(0) scaleX(1); animation-timing-function: step-end; }
+  50% { transform: translateX(0) scaleX(-1); }
+  98% { transform: translateX(266em) scaleX(-1); animation-timing-function: step-end; }
+}
+@keyframes stride {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: translateY(-4em) rotate(2deg); }
+}
+
+/* В каждой строке две одинаковые половины. */
+.tape div { animation: ticker 8s linear infinite; }
+.fire div { animation-duration: 17s; }
+.vertical div { animation: ticker 15s linear reverse infinite; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.web div { animation: descend var(--time) ease-in-out var(--delay) infinite alternate; }
+@keyframes descend {
+  from { transform: translateY(var(--high)); }
+  to { transform: translateY(var(--low)); }
+}
+
+/* Перемещение поперёк экрана, подъём и вращение заданы на разных элементах. */
+.flight { animation: throw-across 1.6s linear infinite alternate; }
+.arc { animation: throw-up 1.6s linear infinite; }
+.arc img { animation: spin 1.6s linear infinite alternate; }
+@keyframes throw-across {
+  0%, 9% { transform: translateX(0); }
+  91%, 100% { transform: translateX(210em); }
+}
+@keyframes throw-up {
+  0%, 9% { transform: translateY(0); animation-timing-function: cubic-bezier(.333,.667,.667,1); }
+  50% { transform: translateY(-68em); animation-timing-function: cubic-bezier(.333,0,.667,.333); }
+  91%, 100% { transform: translateY(0); }
+}
+@keyframes spin {
+  0%, 9% { transform: rotate(10deg); }
+  91%, 100% { transform: rotate(686deg); }
+}
+.left { animation: catch-left 3.2s ease-in-out infinite; }
+.right { animation: catch-right 3.2s ease-in-out infinite; }
+@keyframes catch-left {
+  0%, 100% { transform: rotate(4deg); }
+  6% { transform: rotate(-6deg); }
+  18%, 94% { transform: rotate(0); }
+}
+@keyframes catch-right {
+  0%, 44%, 68%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-4deg); }
+  56% { transform: rotate(6deg); }
+}
+
+/* Каждый фейерверк полностью уходит за нижнюю строку. */
+.fireworks div { animation: launch 4.2s ease-in-out var(--delay) infinite; }
+@keyframes launch {
+  0%, 84%, 100% { transform: translateY(250em) scale(.65); }
+  27% { transform: translateY(0) scale(1); }
+  39% { transform: translateY(6em) scale(.96); }
+  52% { transform: translateY(0) scale(1); }
+}
+
+.row div { animation: march 4.8s linear infinite; }
+.row img { animation: stride .55s ease-in-out infinite; }
+.row img:nth-child(even) { animation-delay: -.275s; }
+@keyframes march {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}

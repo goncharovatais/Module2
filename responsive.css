@@ -1,0 +1,66 @@
+/* Первый вариант. Координаты относительно ширины 710. */
+@media (max-width: 1024px) {
+  section, .tape { font-size: calc(100vw / 710); font-size: calc(100cqw / 710); }
+  .race { height: 193em; }
+  .pair { font-size: calc(479 / 266 * 1em); width: 32.535%; bottom: -4%; }
+  .tape { height: 53em; }
+  .tape span { font-size: 32em; line-height: 1.65625; }
+
+  .web { height: 554em; background: url("images/web-tablet.svg") top center / 100% auto no-repeat; }
+  .arches, .web div:nth-of-type(1) { display: none; }
+  .web div::before { width: 2em; height: 554em; left: calc(50% - 1em); }
+  .web div:nth-of-type(2) { --x: 106em; --width: 122em; --high: 68em; --low: 280em; }
+  .web div:nth-of-type(3) { --x: 261em; --width: 98em; --high: 54em; --low: 265em; }
+  .web div:nth-of-type(4) { --x: 398em; --width: 96em; --high: 76em; --low: 326em; }
+  .web div:nth-of-type(5) { --x: 551em; --width: 126em; --high: 56em; --low: 247em; }
+  .web div:nth-of-type(6) { --x: 691em; --width: 101em; --high: 79em; --low: 317em; }
+
+  .game { height: 265em; }
+  .game > img { width: 190em; bottom: -52em; }
+  .flight { font-size: calc(350 / 210 * 1em); left: 84em; top: 24em; width: 48em; }
+  .arc { font-size: 1.25em; }
+  .fireworks { height: 551em; }
+  .fireworks div { font-size: 2.25em; }
+  .fireworks div:nth-child(1) { left: 20em; --size: 96em; --top: 110em; }
+  .fireworks div:nth-child(2) { display: none; }
+  .fireworks div:nth-child(3) { left: 99em; --size: 82em; --top: 4em; }
+  .fireworks div:nth-child(4) { left: 192em; --size: 114em; --top: 65em; }
+
+  .parade { height: 379em; }
+  .row { font-size: 2.06em; }
+  .walk { --width: 94em; --bottom: 15em; }
+  .carry { --width: 112em; --bottom: 12em; }
+  .vertical { top: 379em; left: 321em; width: 380em; }
+}
+
+/* Второй вариант. Координаты относительно ширины 296. */
+@media (max-width: 600px) {
+  section, .tape { font-size: calc(100vw / 296); font-size: calc(100cqw / 296); }
+  .race { height: 115em; }
+  .pair { font-size: calc(134 / 266 * 1em); width: 54.73%; bottom: -6%; }
+  .tape { height: 40em; }
+  .tape span { font-size: 36em; line-height: 1.11111; }
+  .web { height: 398em; background-image: url("images/web-phone.svg"); }
+  .web div:nth-of-type(5), .web div:nth-of-type(6) { display: none; }
+  .web div:nth-of-type(2) { --x: 52em; --width: 77em; --high: 48em; --low: 211em; }
+  .web div:nth-of-type(3) { --x: 134em; --width: 62em; --high: 40em; --low: 191em; }
+  .web div:nth-of-type(4) { --x: 233em; --width: 60em; --high: 56em; --low: 225em; }
+
+  .game { height: 168em; }
+  .game > img { width: 110em; bottom: -29em; }
+  .flight { font-size: calc(90 / 210 * 1em); left: 189em; top: 76em; width: 103em; }
+  .arc { font-size: 2.9em; }
+  .fireworks { height: 395em; }
+  .fireworks div { font-size: 1.625em; }
+  .fireworks div:nth-child(1) { left: -5em; --size: 101em; --top: 96em; }
+  .fireworks div:nth-child(3) { left: 86em; --size: 85em; --top: 8em; }
+  .fireworks div:nth-child(4) { display: none; }
+  .fire { height: 46em; }
+  .fire span { font-size: 38em; line-height: 1.21; }
+  .parade { height: 278em; }
+  .row { font-size: 1.96em; }
+  .walk { --width: 90em; --bottom: 4em; }
+  .carry { --width: 106em; --bottom: -2em; }
+  .vertical { top: 278em; left: 120em; width: 279em; height: 45em; }
+  .vertical span { font-size: 40em; line-height: 1.125; }
+}
